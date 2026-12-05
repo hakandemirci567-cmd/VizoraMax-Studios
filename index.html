@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08050c">
+<title>VizoraMax Studios</title>
+
+<style>
+:root{
+ --black:#08050c;
+ --gold:#f5c451;
+ --purple:#a52bff;
+ --panel:#17101f;
+ --muted:#bdb4c5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--black);
+ color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ padding-bottom:88px;
+}
+button{font:inherit;cursor:pointer}
+.topbar{
+ height:65px;
+ display:grid;
+ grid-template-columns:45px 1fr 90px;
+ align-items:center;
+ padding:0 15px;
+ background:#08050c;
+}
+.topbar button{
+ border:0;background:none;color:var(--gold);
+ font-size:29px;
+}
+.top-logo{
+ width:100%;
+ height:62px;
+ object-fit:contain;
+}
+.right-icons{
+ display:flex;
+ justify-content:flex-end;
+ gap:14px;
+}
+.right-icons button{font-size:25px}
+.hero{
+ position:relative;
+ width:100%;
+ aspect-ratio:9/12;
+ max-height:760px;
+ background:
+ linear-gradient(to bottom,transparent 48%,rgba(0,0,0,.92) 100%),
+ url("aybar.jpg") center 20%/cover no-repeat;
+ display:flex;
+ align-items:flex-end;
+ overflow:hidden;
+}
+.hero-content{
+ width:100%;
+ padding:18px 20px 24px;
+}
+.ribbon{
+ display:inline-block;
+ padding:8px 17px;
+ margin-bottom:12px;
+ color:#170e04;
+ background:linear-gradient(90deg,#f4d17c,#c18a25);
+ font-weight:900;
+ font-size:12px;
+ letter-spacing:1px;
+ clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%);
+}
+.hero-subtitle{
+ font-family:Georgia,serif;
+ font-style:italic;
+ font-size:17px;
+ margin-bottom:15px;
+ text-shadow:0 2px 8px #000;
+}
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:clamp(40px,12vw,66px);
+ letter-spacing:4px;
+ color:#fff0ca;
+ text-shadow:0 3px 15px #000;
+}
+.hero-description{
+ font-size:13px;
+ color:#ddd;
+ line-height:1.5;
+ margin-top:6px;
+ max-width:340px;
+}
+.watch{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ width:min(90%,340px);
+ margin:18px auto 0;
+ padding:13px;
+ border:2px solid #ffdc77;
+ border-radius:40px;
+ background:linear-gradient(90deg,#8b4b08,#f4bd39,#8b4b08);
+ color:#fff;
+ font-size:19px;
+ font-weight:bold;
+ box-shadow:0 0 18px #e9a51c88;
+}
+.dots{
+ display:flex;
+ justify-content:center;
+ gap:13px;
+ margin-top:18px;
+}
+.dots span{
+ width:13px;height:13px;
+ border-radius:50%;
+ background:#59545c;
+}
+.dots span:first-child{background:var(--gold)}
+.categories{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding:18px 13px 12px;
+ scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{display:none}
+.category{
+ flex:0 0 auto;
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:11px 15px;
+ border:1px solid #9a43bd;
+ border-radius:30px;
+ background:#110b19;
+ color:#fff;
+ font-size:14px;
+}
+.category span{
+ color:var(--gold);
+ font-size:18px;
+}
+.category.active{
+ background:linear-gradient(120deg,#43204f,#21102b);
+ border-color:var(--gold);
+}
+.section{
+ padding:14px 16px 24px;
+}
+.section-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:17px;
+}
+.section-heading h2{
+ font-size:22px;
+}
+.crown{
+ color:var(--gold);
+ font-size:25px;
+ margin-right:7px;
+}
+.see-all{
+ color:#f4c65e;
+ font-size:13px;
+ background:none;
+ border:0;
+}
+.series-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.series-card{min-width:0}
+.poster{
+ position:relative;
+ aspect-ratio:9/14;
+ overflow:hidden;
+ border:1px solid #654278;
+ border-radius:12px;
+ background:linear-gradient(145deg,#46244f,#140e1c);
+ box-shadow:0 4px 13px #0008;
+}
+.poster img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+.poster-placeholder{
+ height:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:10px;
+ font-family:Georgia,serif;
+ font-size:22px;
+ color:#f6d58a;
+ background:radial-gradient(ellipse at top,#71418a,#170d22 70%);
+}
+.poster-name{
+ position:absolute;
+ bottom:0;left:0;right:0;
+ padding:30px 7px 12px;
+ text-align:center;
+ font-family:Georgia,serif;
+ font-size:19px;
+ font-weight:bold;
+ color:#fff4d6;
+ background:linear-gradient(transparent,#08050c);
+}
+.series-card h3{
+ font-size:14px;
+ margin-top:8px;
+}
+.series-card p{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:4px;
+}
+.bottom-nav{
+ position:fixed;
+ z-index:20;
+ bottom:0;left:0;right:0;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ padding:9px 5px 12px;
+ background:rgba(8,5,12,.97);
+ border-top:1px solid #7840a0;
+ box-shadow:0 -5px 22px #8e27cf33;
+}
+.bottom-nav button{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+ color:#e8e0ec;
+ background:none;
+ border:0;
+ font-size:12px;
+}
+.bottom-nav .nav-icon{
+ font-size:27px;
+ color:#f4ca66;
+}
+.bottom-nav button.active{
+ color:#ffdc86;
+}
+.bottom-nav button.active .nav-icon{
+ text-shadow:0 0 14px #ffc64d;
+}
+footer{
+ text-align:center;
+ padding:25px 12px;
+ color:#91879b;
+ font-size:11px;
+ line-height:1.8;
+}
+.modal{
+ display:none;
+ position:fixed;
+ z-index:50;
+ inset:0;
+ background:#000d;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.modal-box{
+ width:100%;
+ max-width:430px;
+ padding:22px;
+ border:1px solid #a34bd0;
+ border-radius:15px;
+ background:#17101f;
+}
+.modal-box h2{color:var(--gold);margin-bottom:12px}
+.modal-box p{color:#ddd;line-height:1.6;font-size:14px}
+.modal-box button{
+ margin-top:17px;
+ padding:11px 20px;
+ border:1px solid var(--gold);
+ border-radius:8px;
+ color:#fff;
+ background:#392044;
+}
+@media(min-width:700px){
+ body{max-width:1100px;margin:auto}
+ .hero{aspect-ratio:16/9}
+ .series-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .top-logo{height:72px}
+ .topbar{height:80px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <button onclick="openMenu()" aria-label="Menü">☰</button>
+ <img class="top-logo" src="logo.png" alt="VizoraMax Studios">
+ <div class="right-icons">
+  <button onclick="openSearch()" aria-label="Ara">⌕</button>
+  <button onclick="openProfile()" aria-label="Profil">◎</button>
+ </div>
+</header>
+
+<main id="home">
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="ribbon">VIZORAMAX ÖZEL YAPIM</div>
+  <div class="hero-subtitle">Bir varisin destanı...</div>
+  <h1>AYBAR</h1>
+  <p class="hero-description">
+   Klanından reddedilen gerçek varisin hikâyesi.
+   Unutulmuş bir geçmiş, saklı bir güç ve büyük bir kader.
+  </p>
+  <button class="watch" onclick="openSeries('AYBAR')">
+   ▶ HEMEN İZLE
+  </button>
+  <div class="dots">
+   <span></span><span></span><span></span><span></span><span></span>
+  </div>
+ </div>
+</section>
+
+<section class="categories" id="categories">
+ <button class="category" onclick="filterSeries('Aşk',this)">
+  <span>♡</span>Aşk
+ </button>
+ <button class="category" onclick="filterSeries('Aksiyon',this)">
+  <span>⚔</span>Aksiyon
+ </button>
+ <button class="category active" onclick="filterSeries('Fantastik',this)">
+  <span>♛</span>Fantastik
+ </button>
+ <button class="category" onclick="filterSeries('Dram',this)">
+  <span>🎭</span>Dram
+ </button>
+ <button class="category" onclick="filterSeries('Tümü',this)">
+  <span>▦</span>Tümü
+ </button>
+</section>
+
+<section class="section" id="series">
+ <div class="section-heading">
+  <h2><span class="crown">♛</span>Popüler Diziler</h2>
+  <button class="see-all" onclick="filterSeries('Tümü',null)">
+   Tümünü Gör ›
+  </button>
+ </div>
+
+ <div class="series-grid" id="seriesGrid">
+
+  <article class="series-card" data-category="Fantastik">
+   <div class="poster" onclick="openSeries('AYBAR')">
+    <img src="aybar.jpg" alt="Aybar resmî afişi">
+    <div class="poster-name">AYBAR</div>
+   </div>
+   <h3>Aybar</h3>
+   <p>Fantastik · Özel Yapım</p>
+  </article>
+
+  <article class="series-card" data-category="Fantastik">
+   <div class="poster" onclick="openSeries('KADİM EJDER KRAL')">
+    <div class="poster-placeholder">KADİM<br>EJDER<br>KRAL</div>
+    <div class="poster-name">KADİM EJDER KRAL</div>
+   </div>
+   <h3>Kadim Ejder Kral</h3>
+   <p>Fantastik · Yakında</p>
+  </article>
+
+  <article class="series-card" data-category="Dram">
+   <div class="poster" onclick="openSeries('KIRIK HAYATLAR')">
+    <div class="poster-placeholder">KIRIK<br>HAYATLAR</div>
+    <div class="poster-name">KIRIK HAYATLAR</div>
+   </div>
+   <h3>Kırık Hayatlar</h3>
+   <p>Dram · Tanıtım yakında</p>
+  </article>
+
+  <article class="series-card" data-category="Aksiyon">
+   <div class="poster" onclick="openSeries('KARANLIK YOL')">
+    <div class="poster-placeholder">KARANLIK<br>YOL</div>
+    <div class="poster-name">KARANLIK YOL</div>
+   </div>
+   <h3>Karanlık Yol</h3>
+   <p>Aksiyon · Tanıtım yakında</p>
+  </article>
+
+ </div>
+</section>
+
+<footer>
+ <strong>VIZORAMAX STUDIOS</strong><br>
+ HER HİKÂYE BİR DÜNYADIR.<br>
+ © 2026 VizoraMax Studios
+</footer>
+
+</main>
+
+<nav class="bottom-nav">
+ <button class="active" onclick="goHome(this)">
+  <span class="nav-icon">⌂</span>Ana Sayfa
+ </button>
+ <button onclick="goCategories(this)">
+  <span class="nav-icon">▦</span>Kategoriler
+ </button>
+ <button onclick="showList(this)">
+  <span class="nav-icon">♡</span>Listem
+ </button>
+ <button onclick="openProfile()">
+  <span class="nav-icon">♙</span>Profil
+ </button>
+</nav>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+ <div class="modal-box">
+  <h2 id="modalTitle">VizoraMax Studios</h2>
+  <p id="modalText">Hoş geldin.</p>
+  <button onclick="closeModal()">Kapat</button>
+ </div>
+</div>
+
+<script>
+let favorites=[];
+
+function showModal(title,text){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=text;
+ document.getElementById('modal').style.display='flex';
+}
+function closeModal(e){
+ if(!e||e.target.id==='modal')
+ document.getElementById('modal').style.display='none';
+}
+function openSeries(name){
+ showModal(name,
+ 'Bu dizinin bölüm ve video yayın sistemi sonraki geliştirme aşamasında eklenecek.');
+}
+function openMenu(){
+ showModal('VizoraMax Menüsü',
+ 'Ana Sayfa · Kategoriler · Popüler Diziler · Listem · Profil');
+}
+function openSearch(){
+ showModal('Dizi Ara',
+ 'Arama sistemi bir sonraki geliştirme aşamasında eklenecek.');
+}
+function openProfile(){
+ showModal('Üye Profili',
+ 'Üyelik ve güvenli giriş sistemi henüz kurulmadı.');
+}
+function filterSeries(category,button){
+ document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+ if(button)button.classList.add('active');
+ document.querySelectorAll('.series-card').forEach(card=>{
+  card.style.display=
+   category==='Tümü'||card.dataset.category===category?'':'none';
+ });
+}
+function goHome(button){
+ document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function goCategories(button){
+ document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+}
+function showList(button){
+ document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+ showModal('Listem',
+ favorites.length?favorites.join(', '):'Henüz listene dizi eklemedin.');
+}
+</script>
+
+</body>
+</html>
